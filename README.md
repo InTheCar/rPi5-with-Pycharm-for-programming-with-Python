@@ -154,9 +154,11 @@ wget -q https://packages.mozilla.org/apt/repo-signing-key.gpg -O- | sudo tee /et
 echo "deb [signed-by=/etc/apt/keyrings/packages.mozilla.org.asc] https://packages.mozilla.org/apt mozilla main" | sudo tee /etc/apt/sources.list.d/mozilla.list
 printf 'Package: *\nPin: origin packages.mozilla.org\nPin-Priority: 1000\n' | sudo tee /etc/apt/preferences.d/mozilla
 
-sudo apt update && sudo apt install -y firefox
+sudo apt update && sudo apt install -y --allow-downgrades firefox
 ```
-Die Pin-Datei sorgt dafür, dass `apt` das Mozilla-Paket statt des Ubuntu-Snap-Wrappers verwendet. Danach lässt sich Firefox per `firefox` oder über das XFCE-Menü starten.
+> **Hinweis:** Die Ubuntu-Version von `firefox` ist nur ein Snap-Wrapper mit höherer Versionsnummer. Ohne `--allow-downgrades` bricht `apt` mit der Meldung `E: Packages were downgraded and -y was used without --allow-downgrades.` ab.
+
+Die Pin-Datei sorgt dafür, dass `apt` das Mozilla-Paket statt des Ubuntu-Snap-Wrappers verwendet. Mit `apt policy firefox` lässt sich prüfen, dass die installierte Version von `packages.mozilla.org` stammt. Danach lässt sich Firefox per `firefox` oder über das XFCE-Menü starten.
 
 ---
 
